@@ -33,6 +33,7 @@ def deliver() -> Path:
     """Write the excuse to $MAKEFUN_OUTPUT_DIR/entry.txt and return the path."""
     payload = EXCUSE + "\n"
     assert "\n" not in EXCUSE, "entry must stay on one line"
+    assert EXCUSE.isascii(), "plain ASCII, no smart punctuation"
     assert 1 <= len(payload) <= GATE_MAX_CHARS, (
         f"entry.txt would be {len(payload)} chars, gate is {GATE_MAX_CHARS}"
     )
